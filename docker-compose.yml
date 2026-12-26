@@ -1,0 +1,55 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  app1:
+    build: .
+    environment:
+      INSTANCE_ID: app-1
+      ENABLE_SIMULATOR: "true"
+      DATABASE_PATH: /shared/krikbuzz.db
+      REDIS_URL: redis://redis:6379/0
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    volumes:
+      - shared_data:/shared
+    depends_on:
+      redis:
+        condition: service_healthy
+    ports:
+      - "8001:8000"
+
+  app2:
+    build: .
+    environment:
+      INSTANCE_ID: app-2
+      ENABLE_SIMULATOR: "false"
+      DATABASE_PATH: /shared/krikbuzz.db
+      REDIS_URL: redis://redis:6379/0
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    volumes:
+      - shared_data:/shared
+    depends_on:
+      redis:
+        condition: service_healthy
+    ports:
+      - "8002:8000"
+
+  nginx:
+    image: nginx:alpine
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "8000:80"
+    depends_on:
+      - app1
+      - app2
+
+volumes:
+  shared_data:
