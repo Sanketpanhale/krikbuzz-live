@@ -4,10 +4,12 @@ Real-time cricket match centre with sub-second WebSocket fan-out, gap-free recon
 
 ## Live Deployment
 
-- **App / Live Match Centre**: https://krikbuzz-live-7b0a.onrender.com/
-- **Health Check**: https://krikbuzz-live-7b0a.onrender.com/api/health
+- **Live Match Centre (PWA)**: https://krikbuzz-live-7b0a.onrender.com/
 - **Interactive API Docs (Swagger)**: https://krikbuzz-live-7b0a.onrender.com/docs
-- **WebSocket Stream**: `wss://krikbuzz-live-7b0a.onrender.com/ws?matchId=demo`
+- **Health Endpoint**: https://krikbuzz-live-7b0a.onrender.com/api/health
+- **Live WebSocket Feed**: `wss://krikbuzz-live-7b0a.onrender.com/ws?matchId=demo`
+
+> **Note**: Deployed on Render using the included [Dockerfile](Dockerfile). Pushing new commits to `main` on GitHub automatically triggers a Render redeploy.
 
 ## Features Implemented
 
