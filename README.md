@@ -2,6 +2,13 @@
 
 Real-time cricket match centre with sub-second WebSocket fan-out, gap-free reconnect replay, over predictions & live leaderboard, rate-limited & AI-moderated fan chat, grounded "Ask the Match" Q&A, offline PWA scorecard caching, wicket alerts, and voice Q&A.
 
+## Live Deployment
+
+- **App / Live Match Centre**: https://krikbuzz-live-7b0a.onrender.com/
+- **Health Check**: https://krikbuzz-live-7b0a.onrender.com/api/health
+- **Interactive API Docs (Swagger)**: https://krikbuzz-live-7b0a.onrender.com/docs
+- **WebSocket Stream**: `wss://krikbuzz-live-7b0a.onrender.com/ws?matchId=demo`
+
 ## Features Implemented
 
 ### Mandatory (M1–M7)
